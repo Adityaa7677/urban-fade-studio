@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Fade Studio — Precision. Speed. Style.</title>
+  <meta name="description" content="Urban Fade Studio — F1-inspired unisex salon in Malaysia. Precision fades, beard shaping, hair coloring. Book via WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+</head>
+<body>
+
+  <!-- ============ LOGO SVG DEFS (recreated from original brand mark) ============ -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Barber pole -->
+      <symbol id="ufsPole" viewBox="0 0 100 240">
+        <path fill="currentColor" d="M50 8 C69 8 82 22 83 40 L17 40 C18 22 31 8 50 8 Z"/>
+        <rect fill="currentColor" x="13" y="44" width="74" height="14" rx="4"/>
+        <path fill="currentColor" d="M22 62 L78 62 L72 182 L28 182 Z"/>
+        <clipPath id="ufsPoleClip"><path d="M22 62 L78 62 L72 182 L28 182 Z"/></clipPath>
+        <g clip-path="url(#ufsPoleClip)" stroke="var(--bg, #060a14)" stroke-width="12">
+          <line x1="-20" y1="100" x2="120" y2="40"/>
+          <line x1="-20" y1="134" x2="120" y2="74"/>
+          <line x1="-20" y1="168" x2="120" y2="108"/>
+          <line x1="-20" y1="202" x2="120" y2="142"/>
+        </g>
+        <rect fill="currentColor" x="18" y="186" width="64" height="14" rx="4"/>
+        <rect fill="currentColor" x="32" y="204" width="36" height="22" rx="5"/>
+      </symbol>
+
+      <!-- Full circular badge -->
+      <symbol id="ufsBadge" viewBox="0 0 400 400">
+        <!-- rings -->
+        <circle cx="200" cy="225" r="145" fill="none" stroke="currentColor" stroke-width="5"/>
+        <circle cx="200" cy="225" r="135" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
+        <!-- speed swooshes -->
+        <path d="M338 120 A172 172 0 0 1 370 224" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+        <path d="M368 254 A172 172 0 0 1 340 326" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+        <!-- barber pole (bg-colored silhouette masks the ring behind it) -->
+        <g transform="translate(155,8) rotate(8,45,108) scale(0.9)">
+          <path fill="var(--bg, #060a14)" d="M50 0 C76 0 91 17 92 40 L95 56 L86 192 L74 212 L74 234 L26 234 L26 212 L14 192 L5 56 L8 40 C9 17 24 0 50 0 Z"/>
+          <use href="#ufsPole" width="100" height="240"/>
+        </g>
+        <!-- curved text -->
+        <path id="ufsArcL" d="M64 175 A145 145 0 0 1 150 89" fill="none"/>
+        <path id="ufsArcR" d="M250 89 A145 145 0 0 1 336 175" fill="none"/>
+        <text font-family="'Space Grotesk', sans-serif" font-size="19" font-weight="700" letter-spacing="6" fill="currentColor">
+          <textPath href="#ufsArcL" startOffset="50%" text-anchor="middle">UNISEX</textPath>
+        </text>
+        <text font-family="'Space Grotesk', sans-serif" font-size="19" font-weight="700" letter-spacing="6" fill="currentColor">
+          <textPath href="#ufsArcR" startOffset="50%" text-anchor="middle">SALOON</textPath>
+        </text>
+        <circle cx="57" cy="212" r="3" fill="currentColor"/>
+        <circle cx="343" cy="212" r="3" fill="currentColor"/>
+        <!-- wordmark -->
+        <text x="200" y="268" text-anchor="middle" font-family="'Archivo', sans-serif" font-weight="900" font-size="54" letter-spacing="2" fill="currentColor">URBAN</text>
+        <text x="200" y="320" text-anchor="middle" font-family="'Archivo', sans-serif" font-weight="900" font-size="54" letter-spacing="6" fill="currentColor">FADE</text>
+        <text x="200" y="350" text-anchor="middle" font-family="'Archivo', sans-serif" font-weight="800" font-size="19" letter-spacing="9" fill="currentColor">STUDIO</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader">
+    <svg class="preloader__logo"><use href="#ufsBadge"/></svg>
+    <div class="preloader__lights">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="preloader__text">LIGHTS OUT<br /><em>AND AWAY WE GO</em></div>
+    <div class="preloader__bar"><i id="preloaderBar"></i></div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__logo">
+      <svg class="nav__pole" viewBox="0 0 100 240" aria-hidden="true"><use href="#ufsPole"/></svg>
+      URBAN<span>FADE</span><small>STUDIO</small>
+    </a>
+    <nav class="nav__links">
+      <a href="#services" data-hover>Services</a>
+      <a href="#packages" data-hover>Packages</a>
+      <a href="#gallery" data-hover>Gallery</a>
+      <a href="#crew" data-hover>Join Us</a>
+      <a href="#contact" data-hover>Contact</a>
+    </nav>
+    <a href="https://wa.me/60199277700" target="_blank" rel="noopener" class="btn btn--pit" data-hover>
+      <span class="btn__flag"></span> BOOK PIT STOP
+    </a>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#crew">Join Us</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/60199277700" class="mobile-menu__cta">BOOK PIT STOP →</a>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__media" id="heroMedia">
+      <video id="heroVideo" muted playsinline preload="auto" poster="assets/hero-poster.jpg">
+        <source src="assets/f1vid_scrub.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__grade"></div>
+      <div class="hero__vignette"></div>
+      <div class="hero__scanlines"></div>
+    </div>
+    <div class="hero__grid-overlay"></div>
+    <svg class="hero__badge" aria-hidden="true"><use href="#ufsBadge"/></svg>
+    <div class="hero__content">
+      <div class="hero__tag reveal-line"><span>🏁 UNISEX SALON — MALAYSIA</span></div>
+      <h1 class="hero__title">
+        <span class="hero__line"><em class="word">PRECISION.</em></span>
+        <span class="hero__line"><em class="word word--blue">SPEED.</em></span>
+        <span class="hero__line"><em class="word word--outline">STYLE.</em></span>
+      </h1>
+      <p class="hero__sub reveal-line">F1-grade fades engineered for the fast lane. Every cut is a qualifying lap — zero mistakes, maximum style.</p>
+      <div class="hero__cta reveal-line">
+        <a href="https://wa.me/60199277700" class="btn btn--primary" data-hover>BOOK NOW — WHATSAPP</a>
+        <a href="#packages" class="btn btn--ghost" data-hover>VIEW PACKAGES</a>
+      </div>
+    </div>
+    <div class="hero__speed">
+      <div class="hero__speed-num" id="speedNum">0</div>
+      <div class="hero__speed-label">KM/H — SCROLL TO ACCELERATE</div>
+    </div>
+    <div class="hero__scroll-hint">SCROLL TO ROTATE<span></span></div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marqueeTrack">
+      <span>HAIRCUTS &amp; FADES ✦ BEARD SHAPING ✦ HAIR COLORING ✦ STYLING &amp; BLOW DRY ✦ PRECISION ✦ SPEED ✦ STYLE ✦&nbsp;</span>
+      <span>HAIRCUTS &amp; FADES ✦ BEARD SHAPING ✦ HAIR COLORING ✦ STYLING &amp; BLOW DRY ✦ PRECISION ✦ SPEED ✦ STYLE ✦&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services section" id="services">
+    <div class="section__head">
+      <div class="section__eyebrow">01 — THE GARAGE</div>
+      <h2 class="section__title split">OUR <em>SERVICES</em></h2>
+    </div>
+    <div class="services__grid">
+      <article class="service-card" data-tilt>
+        <div class="service-card__num">S1</div>
+        <div class="service-card__icon">✂️</div>
+        <h3>Haircuts &amp; Fades</h3>
+        <p>Skin fades, tapers, crops — executed with pit-crew precision, every single time.</p>
+        <div class="service-card__stripe"></div>
+      </article>
+      <article class="service-card" data-tilt>
+        <div class="service-card__num">S2</div>
+        <div class="service-card__icon">💈</div>
+        <h3>Beard Shaping</h3>
+        <p>Hot towel, straight razor lines, sculpted contours. Aerodynamic by design.</p>
+        <div class="service-card__stripe"></div>
+      </article>
+      <article class="service-card" data-tilt>
+        <div class="service-card__num">S3</div>
+        <div class="service-card__icon">🎨</div>
+        <h3>Hair Coloring</h3>
+        <p>Full color, highlights, fashion shades — custom liveries for your head.</p>
+        <div class="service-card__stripe"></div>
+      </article>
+      <article class="service-card" data-tilt>
+        <div class="service-card__num">S4</div>
+        <div class="service-card__icon">💨</div>
+        <h3>Styling &amp; Blow Dry</h3>
+        <p>Race-day finish. Walk out looking like you just took the podium.</p>
+        <div class="service-card__stripe"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PACKAGES ============ -->
+  <section class="packages section" id="packages">
+    <div class="section__head">
+      <div class="section__eyebrow">02 — RACE PACKAGES</div>
+      <h2 class="section__title split">PICK YOUR <em>TIER</em></h2>
+    </div>
+    <div class="packages__grid">
+      <article class="pkg" data-tilt>
+        <div class="pkg__flag">P3</div>
+        <h3>QUALIFYING</h3>
+        <div class="pkg__price">RM 25<span>/session</span></div>
+        <ul>
+          <li>Signature haircut &amp; fade</li>
+          <li>Hot towel finish</li>
+          <li>Quick styling</li>
+        </ul>
+        <a href="https://wa.me/60199277700?text=Hi!%20I%20want%20the%20QUALIFYING%20package" class="btn btn--ghost" data-hover>BOOK P3</a>
+      </article>
+      <article class="pkg pkg--featured" data-tilt>
+        <div class="pkg__badge">MOST POPULAR</div>
+        <div class="pkg__flag">P1</div>
+        <h3>POLE POSITION</h3>
+        <div class="pkg__price">RM 55<span>/session</span></div>
+        <ul>
+          <li>Haircut + skin fade</li>
+          <li>Beard shaping &amp; razor lines</li>
+          <li>Hair wash + head massage</li>
+          <li>Premium styling &amp; blow dry</li>
+        </ul>
+        <a href="https://wa.me/60199277700?text=Hi!%20I%20want%20the%20POLE%20POSITION%20package" class="btn btn--primary" data-hover>BOOK P1</a>
+      </article>
+      <article class="pkg" data-tilt>
+        <div class="pkg__flag">P2</div>
+        <h3>GRAND PRIX</h3>
+        <div class="pkg__price">RM 120<span>/session</span></div>
+        <ul>
+          <li>Everything in Pole Position</li>
+          <li>Full hair coloring</li>
+          <li>Scalp treatment</li>
+        </ul>
+        <a href="https://wa.me/60199277700?text=Hi!%20I%20want%20the%20GRAND%20PRIX%20package" class="btn btn--ghost" data-hover>BOOK P2</a>
+      </article>
+    </div>
+    <p class="packages__note">* Placeholder pricing — confirm current rates via WhatsApp.</p>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery section" id="gallery">
+    <div class="section__head">
+      <div class="section__eyebrow">03 — HIGHLIGHT REEL</div>
+      <h2 class="section__title split">FRESH OFF THE <em>GRID</em></h2>
+    </div>
+    <div class="gallery__track" id="galleryTrack">
+      <figure class="gallery__item"><div class="ph ph--1"><img src="assets/haircut_skin_fade.jpg" alt="Skin Fade" class="ph__img" /><span>SKIN FADE</span></div></figure>
+      <figure class="gallery__item"><div class="ph ph--2"><img src="assets/haircut_razor_art.jpg" alt="Razor Art" class="ph__img" /><span>RAZOR ART</span></div></figure>
+      <figure class="gallery__item"><div class="ph ph--3"><img src="assets/haircut_beard_sculpt.jpg" alt="Beard Sculpt" class="ph__img" /><span>BEARD SCULPT</span></div></figure>
+      <figure class="gallery__item"><div class="ph ph--4"><img src="assets/haircut_color_livery.jpg" alt="Color Livery" class="ph__img" /><span>COLOR LIVERY</span></div></figure>
+      <figure class="gallery__item"><div class="ph ph--5"><img src="assets/haircut_textured_crop.jpg" alt="Textured Crop" class="ph__img" /><span>TEXTURED CROP</span></div></figure>
+      <figure class="gallery__item"><div class="ph ph--6"><img src="assets/haircut_race_finish.jpg" alt="Race Finish" class="ph__img" /><span>RACE FINISH</span></div></figure>
+    </div>
+  </section>
+
+  <!-- ============ INSTAGRAM ============ -->
+  <section class="insta section">
+    <div class="section__head">
+      <div class="section__eyebrow">04 — LIVE TELEMETRY</div>
+      <h2 class="section__title split">FOLLOW THE <em>TEAM</em></h2>
+    </div>
+    <a class="insta__handle" href="https://www.instagram.com/urbanfade_studio" target="_blank" rel="noopener" data-hover>
+      @urbanfade_studio ↗
+    </a>
+    <div class="insta__grid">
+      <a href="https://www.instagram.com/urbanfade_studio" target="_blank" rel="noopener" class="insta__cell" data-hover>
+        <img src="assets/insta_1.jpg" alt="Barber work" class="insta__img" />
+        <span>◉</span>
+      </a>
+      <a href="https://www.instagram.com/urbanfade_studio" target="_blank" rel="noopener" class="insta__cell" data-hover>
+        <img src="assets/insta_2.jpg" alt="Barber tools" class="insta__img" />
+        <span>◉</span>
+      </a>
+      <a href="https://www.instagram.com/urbanfade_studio" target="_blank" rel="noopener" class="insta__cell" data-hover>
+        <img src="assets/insta_3.jpg" alt="Barber shop client" class="insta__img" />
+        <span>◉</span>
+      </a>
+      <a href="https://www.instagram.com/urbanfade_studio" target="_blank" rel="noopener" class="insta__cell" data-hover>
+        <img src="assets/insta_4.jpg" alt="Barber pole light" class="insta__img" />
+        <span>◉</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ WHY US / HIRING ============ -->
+  <section class="crew section" id="crew">
+    <div class="crew__inner">
+      <div class="crew__left">
+        <div class="section__eyebrow">05 — JOIN THE PIT CREW</div>
+        <h2 class="section__title split">WE ARE <em>HIRING!</em></h2>
+        <p class="crew__sub">Hairstylist wanted. If you have the skills, we have the platform.</p>
+        <ul class="crew__list">
+          <li><i>✔</i> Friendly team &amp; positive environment</li>
+          <li><i>✔</i> Attractive income &amp; performance bonus</li>
+          <li><i>✔</i> Opportunity to grow &amp; build your career</li>
+          <li><i>✔</i> Professional training &amp; support</li>
+          <li><i>✔</i> Hostel provided · Vacancy for locals</li>
+        </ul>
+        <a href="https://wa.me/60199277700?text=Hi!%20I%20want%20to%20apply%20as%20a%20hairstylist" class="btn btn--primary" data-hover>APPLY NOW</a>
+      </div>
+      <div class="crew__right">
+        <div class="crew__stat" data-count="5000"><b>0</b><span>+ CUTS DELIVERED</span></div>
+        <div class="crew__stat" data-count="15"><b>0</b><span>MIN AVG PIT STOP</span></div>
+        <div class="crew__stat" data-count="100"><b>0</b><span>% PRECISION</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact section" id="contact">
+    <div class="contact__checker"></div>
+    <svg class="contact__badge" aria-hidden="true"><use href="#ufsBadge"/></svg>
+    <h2 class="contact__title">
+      <span>READY FOR</span>
+      <em id="finalWord">LIGHTS OUT?</em>
+    </h2>
+    <a href="https://wa.me/60199277700" class="contact__phone" data-hover>📞 019 927 7700</a>
+    <p class="contact__addr">Urban Fade Studio · Malaysia (full address coming soon)</p>
+    <p class="contact__hours">Open Daily · 10:00 AM — 10:00 PM</p>
+  </section>
+
+  <footer class="footer">
+    <svg class="footer__pole" viewBox="0 0 100 240" aria-hidden="true"><use href="#ufsPole"/></svg>
+    <div>© 2026 URBAN FADE STUDIO — BE PART OF OUR FAMILY. LET'S BUILD SOMETHING BIG <em>TOGETHER!</em></div>
+    <div class="footer__flag"></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
